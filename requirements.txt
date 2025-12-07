@@ -1,0 +1,26 @@
+# Core dependencies
+uvicorn==0.25.0
+flask
+flask-cors
+numpy<2.0.0
+opencv-python==4.8.1.78
+ultralytics
+
+# Visualization and data processing
+seaborn==0.12.2
+matplotlib
+
+# Deep learning and tracking
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Image processing
+Pillow>=9.0.0
+
+# Optional but recommended for better performance
+opencv-contrib-python==4.8.1.78  # Additional OpenCV modules
+
+# Development and debugging (optional)
+python-dotenv==1.0.0
+pymongo==4.6.1
+dnspython==2.4.2

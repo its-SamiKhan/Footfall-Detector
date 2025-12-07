@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footfall AI - Advanced Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #09090b;
+            --card-bg: rgba(24, 24, 27, 0.6);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --primary: #00f2ea;
+            --primary-glow: rgba(0, 242, 234, 0.3);
+            --secondary: #ff0055;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-y: auto;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 234, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 85, 0.05) 0%, transparent 40%);
+        }
+
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 2rem;
+            gap: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-main), var(--text-muted));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 6px;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Sidebar / Controls */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 242, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .btn-danger {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            margin-top: 1rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        main {
+            display: grid;
+            grid-template-rows: 2fr 1fr;
+            gap: 2rem;
+            gap: 2rem;
+            height: auto;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #videoFeed {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .overlay-text {
+            position: absolute;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .analytics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            min-height: 0;
+        }
+
+        .graph-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .graph-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 4px;
+        }
+
+        /* Loading Animation */
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--text-muted);
+            border-bottom-color: var(--primary);
+            border-radius: 50%;
+            animation: rotate 1s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                height: auto;
+            }
+
+            main {
+                grid-template-rows: auto;
+                height: auto;
+            }
+
+            .analytics-row {
+                grid-template-columns: 1fr;
+            }
+
+            .video-wrapper {
+                aspect-ratio: 16/9;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                Footfall Detector
+            </div>
+            <div class="status-badge" id="statusBadge" style="display: none;">
+                <div class="status-dot"></div>
+                LIVE PROCESSING
+            </div>
+        </header>
+
+        <!-- Sidebar Controls -->
+        <aside>
+            <div class="glass-card">
+                <h2>Configuration</h2>
+                <div class="input-group">
+                    <input type="text" id="videoUrl" placeholder="RTSP URL or 'webcam'">
+                </div>
+                <button class="btn btn-primary" onclick="startProcessing()" id="startBtn">
+                    Start Analysis
+                </button>
+                <button class="btn btn-danger" onclick="stopProcessing()" id="stopBtn" disabled>
+                    Stop Session
+                </button>
+            </div>
+
+            <div class="glass-card">
+                <h2>Real-time Metrics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalCount">0</div>
+                        <div class="stat-label">Total Visitors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentCount">0</div>
+                        <div class="stat-label">Current Scene</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem">
+                    <pre id="logs"
+                        style="font-size: 0.8rem; color: var(--text-muted); max-height: 150px; overflow-y: auto; white-space: pre-wrap;">System ready...</pre>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Live Video -->
+            <div class="glass-card video-wrapper" id="videoContainer">
+                <div class="overlay-text" id="videoPlaceholder">
+                    <div class="loader" style="display: none;" id="loader"></div>
+                    <span>Awaiting Video Input</span>
+                </div>
+                <!-- Video feed injected here -->
+            </div>
+
+            <!-- Analytics -->
+            <div class="analytics-row">
+                <div class="glass-card">
+                    <h2>Density Heatmap</h2>
+                    <div class="graph-container" id="heatmapContainer">
+                        <span style="color: var(--text-muted)">No data available</span>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <h2>Traffic Trends</h2>
+                    <div class="graph-container" id="graphContainer">
+                        <span style="color: var(--text-muted)">No data available</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let processingActive = false;
+        let statusCheckInterval = null;
+        let controller = null;
+
+        function log(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logs.innerHTML = `[${timestamp}] ${message}\n` + logs.innerHTML;
+        }
+
+        async function startProcessing() {
+            const videoUrl = document.getElementById('videoUrl').value;
+            if (!videoUrl) {
+                alert("Please enter a valid video URL or 'webcam'");
+                return;
+            }
+
+            try {
+                // UI Updates
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = false;
+                document.getElementById('videoPlaceholder').style.display = 'none';
+                document.getElementById('videoPlaceholder').style.display = 'none';
+                document.getElementById('statusBadge').style.display = 'flex';
+
+                processingActive = true;
+                controller = new AbortController();
+
+                log("Initializing video analysis...");
+
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        video_stream_url: videoUrl === 'webcam' ? '0' : videoUrl
+                    }),
+                    signal: controller.signal
+                });
+
+                if (!response.ok) throw new Error("Failed to start backend analysis");
+
+                // Init Video Feed AFTER successful start
+                const videoFeed = document.createElement('img');
+                videoFeed.id = 'videoFeed';
+                videoFeed.src = `/video_feed?t=${Date.now()}`;
+                videoFeed.onload = () => console.log("Stream loaded");
+                videoFeed.onerror = () => console.error("Stream failed");
+                document.getElementById('videoContainer').appendChild(videoFeed);
+
+                // Start Polling Stats
+                statusCheckInterval = setInterval(updateStats, 500); // 500ms polling for stats
+
+            } catch (error) {
+                console.error(error);
+                log(`Error: ${error.message}`, 'error');
+                resetUI();
+            }
+        }
+
+        async function stopProcessing() {
+            try {
+                document.getElementById('stopBtn').disabled = true;
+                log("Stopping analysis...");
+
+                await fetch('/stop', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+            } catch (error) {
+                console.error(error);
+            } finally {
+                resetUI();
+            }
+        }
+
+        function resetUI() {
+            processingActive = false;
+            clearInterval(statusCheckInterval);
+            if (controller) controller.abort();
+
+            // Remove video feed
+            const feed = document.getElementById('videoFeed');
+            if (feed) feed.remove();
+            document.getElementById('videoPlaceholder').style.display = 'flex';
+            document.getElementById('statusBadge').style.display = 'none';
+
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            log("Session ended");
+        }
+
+        async function updateStats() {
+            if (!processingActive) return;
+
+            try {
+                const response = await fetch('/status');
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                // Update Numeric Stats
+                document.getElementById('totalCount').textContent = data.footfall_summary.total_footfall || 0;
+
+                // Calculate current count from zones if available, or use raw count
+                // Since the original only exposed 'current_count' in zone_data sometimes, 
+                // we'll check how to derive "Current Scene" persons.
+                // Assuming 'active_footfall_count' or standard 'current_count' from backend response
+                if (data.current_count !== undefined) {
+                    document.getElementById('currentCount').textContent = data.current_count;
+                }
+
+                // Update Graphs (Heatmap & Trends)
+                updateImage('heatmapContainer', `/static/heatmaps/latest_heatmap.png?t=${Date.now()}`);
+                updateImage('graphContainer', `/static/footfall_graph.png?t=${Date.now()}`);
+
+            } catch (error) {
+                console.error("Stats update failed", error);
+            }
+        }
+
+        function updateImage(containerId, src) {
+            const container = document.getElementById(containerId);
+            const img = new Image();
+            img.src = src;
+            img.onload = () => {
+                container.innerHTML = '';
+                container.appendChild(img);
+            };
+        }
+
+        document.getElementById('videoUrl').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') startProcessing();
+        });
+    </script>
+</body>
+
+</html>
