@@ -1,6 +1,10 @@
 # Footfall Detector (Footfall Tracker)
 
-Footfall Detector is an AI-powered video analytics application designed to monitor and analyze human traffic in real time. Leveraging state-of-the-art computer vision models (YOLOv8) and a Flask backend, the system processes video streams (RTSP or local webcam) to track footfall, generate density heatmaps, and visualize traffic trends dynamically.
+## About The Project
+
+Footfall Detector is an advanced AI-powered video analytics application designed to monitor, track, and analyze human traffic in real time. Built using state-of-the-art computer vision models (YOLOv8) and a robust Flask backend, the system is capable of processing live video streams (like RTSP or local webcams) to deliver actionable insights. 
+
+Whether you're monitoring retail stores, public events, or office spaces, this tool helps you understand space utilization by tracking footfall, generating dynamic density heatmaps, and visualizing traffic trends over time through a sleek, modern dashboard.
 
 ## Features
 
